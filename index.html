@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Control Financiero Pro — Minimal</title>
+  <title>Control Financiero Pro</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◈</text></svg>">
   <meta name="theme-color" content="#0c0e14">
   <style>
@@ -40,7 +40,6 @@
       overflow-x: hidden;
     }
 
-    /* Header Minimal */
     header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
     header h1 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); display: flex; align-items: center; gap: 8px; }
     header h1 span.dot { color: var(--cyan); }
@@ -55,7 +54,6 @@
     .btn-amber { background: var(--amber-soft); border-color: rgba(251, 191, 36, 0.32); color: var(--amber); }
     .btn-red { background: var(--red-soft); border-color: rgba(248, 113, 113, 0.28); color: var(--red); }
 
-    /* Tabs */
     .tabs-nav { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
     .tab-btn { background: transparent; border: 1px solid transparent; color: var(--muted); padding: 7px 12px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
     .tab-btn:hover { color: var(--text); background: var(--surface); }
@@ -64,21 +62,19 @@
     .tab-content { display: none; }
     .tab-content.active { display: block; }
 
-    /* Banner */
     .top-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
     .bar-group { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-size: 0.84rem; }
     input, select, textarea { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 7px; font-size: 0.85rem; min-width: 0; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cyan); }
+    input[readonly] { background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.25); color: var(--cyan); cursor: not-allowed; }
     input[type="number"] { font-weight: 600; }
 
-    /* Alertas 50/30/20 */
     .alerts-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 16px; }
     .alert-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; font-size: 0.8rem; display: flex; flex-direction: column; gap: 6px; }
     .alert-pill-top { display: flex; justify-content: space-between; font-weight: 600; gap: 8px; }
     .progress-track { width: 100%; height: 5px; background: var(--bg); border-radius: 99px; overflow: hidden; }
     .progress-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
 
-    /* KPIs */
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 18px; }
     .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; border-top: 2px solid var(--border-strong); min-width: 0; }
     .kpi.k-cyan { border-top-color: var(--cyan); }
@@ -90,14 +86,12 @@
     .kpi .val { font-size: 1.05rem; font-weight: 700; word-break: break-word; }
     .kpi .sub { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
 
-    /* Secciones Presupuesto */
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; margin-bottom: 20px; }
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
     .card-hdr { padding: 12px 15px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 0.92rem; display: flex; justify-content: space-between; align-items: center; }
     .card-hdr.hdr-needs { background: rgba(56, 189, 248, 0.07); color: var(--cyan); }
     .card-hdr.hdr-wants { background: rgba(167, 139, 250, 0.07); color: var(--purple); }
-    .card-hdr.hdr-savings { background: rgba(251, 191, 36, 0.07); color: var(--amber); }
 
     .card-body { padding: 13px 15px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1; }
     .card-ftr { padding: 11px 15px; border-top: 1px solid var(--border); background: rgba(0,0,0,0.18); display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; }
@@ -113,6 +107,9 @@
     .item-desc input { width: 100%; min-width: 0; }
     .item-row input[type="number"] { text-align: right; width: 100%; }
 
+    .prog-row-item { display: grid; grid-template-columns: 1fr 90px 28px 28px; gap: 5px; margin-bottom: 5px; align-items: center; }
+    .prog-row-item.paid input[type="text"] { color: var(--green); text-decoration: line-through; opacity: 0.85; }
+
     .icon-btn { height: 28px; width: 28px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; font-size: 0.78rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .icon-btn:hover { border-color: var(--border-strong); color: var(--text); }
     .icon-btn.on-green { background: var(--green-soft); border-color: rgba(52, 211, 153, 0.35); color: var(--green); }
@@ -122,11 +119,9 @@
     .badge { font-size: 0.68rem; padding: 2px 6px; border-radius: 5px; font-weight: 700; background: var(--cyan-soft); color: var(--cyan); white-space: nowrap; }
     .badge.amber { background: var(--amber-soft); color: var(--amber); }
     .badge.purple { background: var(--purple-soft); color: var(--purple); }
-    .badge.green { background: var(--green-soft); color: var(--green); }
     .btn-dashed { width: 100%; margin-top: 6px; padding: 7px; background: transparent; border: 1px dashed var(--border-strong); color: var(--muted); border-radius: 7px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
     .btn-dashed:hover { color: var(--text); background: var(--surface); }
 
-    /* Paneles Secundarios */
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
     .panel-hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     .panel-hdr h2 { font-size: 1.02rem; font-weight: 700; }
@@ -135,7 +130,6 @@
     th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
     th { font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
 
-    /* Programación Extra */
     .milestone { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 13px; margin-bottom: 14px; }
     .sc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 12px; }
     .sc-box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
@@ -144,12 +138,10 @@
     .sc-box.green { border-left: 3px solid var(--green); }
     .sc-box.purple { border-left: 3px solid var(--purple); }
 
-    /* Formularios */
     .form-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr auto; gap: 8px; margin-bottom: 14px; align-items: end; }
     .loan-form-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.3fr 1fr auto; gap: 8px; margin-bottom: 14px; align-items: end; }
     .f-lbl { display: block; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; font-weight: 600; }
 
-    /* Cofrinhos Grid & Movimientos (sin desbordamiento) */
     .piggy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
     .piggy-card { background: var(--bg); border: 1px solid var(--border); border-top: 2px solid var(--amber); border-radius: 10px; padding: 13px; display: flex; flex-direction: column; gap: 10px; min-width: 0; overflow: hidden; }
     .mov-form { display: grid; grid-template-columns: 94px 1fr 78px; gap: 6px; align-items: center; }
@@ -157,12 +149,10 @@
     .mov-list { max-height: 165px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-top: 6px; border-top: 1px solid var(--border); }
     .mov-item { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.77rem; padding: 5px 7px; background: var(--surface); border-radius: 6px; min-width: 0; }
 
-    /* Notas y Recordatorios */
     .note-card { background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 11px 13px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
     .note-card.done { opacity: 0.6; }
     .note-card.done .note-text { text-decoration: line-through; color: var(--green); }
 
-    /* Modal */
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; justify-content: center; align-items: center; z-index: 999; padding: 16px; }
     .modal-bg.open { display: flex; }
     .modal { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; padding: 20px; width: 100%; max-width: 350px; }
@@ -171,14 +161,12 @@
     .modal-row label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
     .modal-row input { width: 100%; }
 
-    /* Optimización Responsive para Celulares */
     @media (max-width: 768px) {
       body { padding: 12px; }
       header h1 { font-size: 1.15rem; }
       .header-actions { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
       .header-actions .btn { padding: 7px 6px; font-size: 0.74rem; }
 
-      /* Navegación deslizable horizontal en móvil */
       .tabs-nav {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -200,12 +188,12 @@
       .card-body { padding: 11px; }
       .item-row { grid-template-columns: 1fr 74px 28px 28px 28px; gap: 4px; }
       .item-row.fixed { grid-template-columns: 1fr 74px 28px 28px; gap: 4px; }
+      .prog-row-item { grid-template-columns: 1fr 76px 28px 28px; gap: 4px; }
 
       .form-grid, .loan-form-grid { grid-template-columns: 1fr; }
       .piggy-grid { grid-template-columns: 1fr; }
       .mov-form { grid-template-columns: 92px 1fr 76px; }
 
-      /* Evitar zoom automático en iOS/Android al enfocar inputs */
       input, select, textarea { font-size: 16px !important; padding: 7px 8px; }
     }
   </style>
@@ -213,7 +201,7 @@
 <body>
 
   <header>
-    <h1><span class="dot">◈</span> Control Financiero Pro</h1>
+    <h1><span class="dot">◈</span> Control Financiero</h1>
     <div class="header-actions">
       <button class="btn" onclick="undoAction()">↩ Deshacer</button>
       <button class="btn btn-green" onclick="exportBackupJSON()">↓ Exportar</button>
@@ -228,7 +216,7 @@
     <button class="tab-btn" id="nav-debts-overview" onclick="switchTab('debts-overview', this)">Deudas & Radar</button>
     <button class="tab-btn" id="nav-programming" onclick="switchTab('programming', this)">Programación Extra</button>
     <button class="tab-btn" id="nav-reales" onclick="switchTab('reales', this)">Gastos Reales</button>
-    <button class="tab-btn" id="nav-dad-debts" onclick="switchTab('dad-debts', this)">Pagos & Papá</button>
+    <button class="tab-btn" id="nav-shared-debts" onclick="switchTab('shared-debts', this)">Cuentas Compartidas</button>
     <button class="tab-btn" id="nav-loans" onclick="switchTab('loans', this)">Préstamos</button>
     <button class="tab-btn" id="nav-piggies" onclick="switchTab('piggies', this)">Cofrinhos</button>
     <button class="tab-btn" id="nav-notes" onclick="switchTab('notes', this)">Notas</button>
@@ -244,22 +232,21 @@
         <button class="btn btn-amber" onclick="closeCurrentMonth()" title="Guarda resumen en Historial y avanza al siguiente mes">🔒 Cerrar Mes</button>
       </div>
       <div class="bar-group">
-        <label>Salario R$ <input type="number" step="0.01" id="salary-input" value="2290" style="width:100px" oninput="updateMonthSalary(this.value)"></label>
-        <label>Días hábiles <input type="number" id="workdays-input" value="21" style="width:65px" oninput="updateWorkdays(this.value)"></label>
+        <label>Salario <input type="number" step="0.01" id="salary-input" value="2564" style="width:92px" oninput="updateMonthSalary(this.value)"></label>
+        <label>Días hábiles <input type="number" id="workdays-input" value="22" min="0" max="31" style="width:56px" oninput="updateWorkdays(this.value)"></label>
         <label style="color:var(--muted); font-size:0.78rem; cursor:pointer; display:flex; align-items:center; gap:5px;">
           <input type="checkbox" id="exclude-paid-toggle" checked onchange="calculate()"> Restar pagados
         </label>
       </div>
     </div>
 
-    <!-- Alertas de límite 50 / 30 / 20 -->
-    <div class="alerts-strip" id="alerts-503020"></div>
+    <div class="alerts-strip" id="budget-alerts-strip"></div>
 
     <div class="kpi-grid">
-      <div class="kpi"><div class="lbl">Ingreso Total</div><div class="val" id="sum-salary">R$ 0,00</div></div>
-      <div class="kpi k-cyan"><div class="lbl">Necesidades (50%)</div><div class="val" id="sum-needs" style="color:var(--cyan)">R$ 0,00</div><div class="sub" id="sum-needs-meta">Meta: R$ 0,00</div></div>
-      <div class="kpi k-purple"><div class="lbl">Gustos (30%)</div><div class="val" id="sum-wants" style="color:var(--purple)">R$ 0,00</div><div class="sub" id="sum-wants-meta">Meta: R$ 0,00</div></div>
-      <div class="kpi k-amber"><div class="lbl">Ahorro (20%)</div><div class="val" id="sum-savings" style="color:var(--amber)">R$ 0,00</div><div class="sub" id="sum-savings-free">Libre: R$ 0,00</div></div>
+      <div class="kpi"><div class="lbl">Salario Base</div><div class="val" id="sum-salary">R$ 2.564,00</div></div>
+      <div class="kpi k-cyan"><div class="lbl">Necesidades (50%)</div><div class="val" id="sum-needs" style="color:var(--cyan)">R$ 0,00</div><div class="sub" id="sum-needs-limit">Meta: R$ 1.282,00</div></div>
+      <div class="kpi k-purple"><div class="lbl">Gustos (30%)</div><div class="val" id="sum-wants" style="color:var(--purple)">R$ 0,00</div><div class="sub" id="sum-wants-limit">Meta: R$ 769,20</div></div>
+      <div class="kpi k-amber"><div class="lbl">Ahorro (20%)</div><div class="val" id="sum-savings" style="color:var(--amber)">R$ 512,80</div></div>
       <div class="kpi k-red"><div class="lbl">Falta por Pagar</div><div class="val" id="sum-pending-pay" style="color:var(--red)">R$ 0,00</div><div class="sub" id="sum-already-paid">Pagado: R$ 0,00</div></div>
       <div class="kpi k-green"><div class="lbl">Disponible Previsto</div><div class="val" id="main-disponible" style="color:var(--green)">R$ 0,00</div></div>
     </div>
@@ -267,7 +254,7 @@
     <div class="grid-2">
       <!-- NECESIDADES -->
       <div class="card">
-        <div class="card-hdr hdr-needs"><span>Necesidades (50%)</span><span style="color:var(--muted); font-size:0.76rem;">Esenciales</span></div>
+        <div class="card-hdr hdr-needs"><span>Necesidades</span><span style="color:var(--muted); font-size:0.76rem;">Meta 50%</span></div>
         <div class="card-body">
           <div class="sub-box">
             <div class="sub-hdr"><span>Fijos / Mensuales</span><span id="sub-needs-fixed">R$ 0,00</span></div>
@@ -285,7 +272,7 @@
 
       <!-- GUSTOS -->
       <div class="card">
-        <div class="card-hdr hdr-wants"><span>Gustos / Personal (30%)</span><span style="color:var(--muted); font-size:0.76rem;">Estilo de vida</span></div>
+        <div class="card-hdr hdr-wants"><span>Gustos / Personal</span><span style="color:var(--muted); font-size:0.76rem;">Meta 30%</span></div>
         <div class="card-body">
           <div class="sub-box">
             <div class="sub-hdr"><span>Fijos / Mensuales</span><span id="sub-wants-fixed">R$ 0,00</span></div>
@@ -305,24 +292,6 @@
         </div>
         <div class="card-ftr"><span>Total Gustos</span><span id="total-wants" style="color:var(--purple)">R$ 0,00</span></div>
       </div>
-
-      <!-- AHORRO -->
-      <div class="card" style="grid-column: 1 / -1;">
-        <div class="card-hdr hdr-savings"><span>Ahorro (20%)</span><span id="savings-base-header" style="color:var(--amber); font-size:0.8rem;">Base: R$ 0,00</span></div>
-        <div class="card-body" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:12px;">
-          <div class="sub-box">
-            <div class="sub-hdr"><span>Reservas Fijas</span><span id="sub-savings-fixed">R$ 0,00</span></div>
-            <div id="list-savings-fixed"></div>
-            <button class="btn-dashed" onclick="addItem('savings', false)">+ Reserva Fija</button>
-          </div>
-          <div class="sub-box">
-            <div class="sub-hdr"><span>Metas Parceladas</span><span id="sub-savings-inst">R$ 0,00</span></div>
-            <div id="list-savings-inst"></div>
-            <button class="btn-dashed" onclick="addItem('savings', true)">+ Parcelado</button>
-          </div>
-        </div>
-        <div class="card-ftr"><span>Libre en Ahorro</span><span id="total-savings" style="color:var(--amber)">R$ 0,00</span></div>
-      </div>
     </div>
   </div>
 
@@ -330,7 +299,7 @@
   <div id="tab-debts-overview" class="tab-content">
     <div class="panel">
       <div class="panel-hdr">
-        <h2>Radar de Liquidez & Deudas Parceladas (Gustos)</h2>
+        <h2>Radar de Liquidez & Deudas Parceladas</h2>
         <label style="font-size:0.82rem; color:var(--muted);">Ver mes:
           <select id="debts-month-select" onchange="changeDebtsMonth(this.value)"></select>
         </label>
@@ -369,7 +338,7 @@
   <div id="tab-programming" class="tab-content">
     <div class="panel">
       <div class="panel-hdr">
-        <h2>Programación Extra (Escenarios Negro / Azul / Verde / Morado)</h2>
+        <h2>Programación Extra (FGTS, 13º, Vacaciones)</h2>
         <button class="btn btn-green" onclick="addProgrammingMilestone()">+ Nuevo Hito</button>
       </div>
       <div id="programming-container"></div>
@@ -383,12 +352,13 @@
         <h2>Gastos Reales (Del Sobrante)</h2>
         <label style="font-size:0.82rem; color:var(--muted);">Filtrar banco:
           <select id="real-bank-filter" onchange="renderRealExpenses()">
-            <option value="ALL">Todos los medios</option>
+            <option value="ALL">Todos los bancos</option>
             <option value="Nubank">Nubank</option>
-            <option value="Nubank Crédito">Nubank Crédito</option>
-            <option value="Mercado Pago">Mercado Pago</option>
             <option value="Sicredi">Sicredi</option>
-            <option value="Efectivo">Efectivo</option>
+            <option value="Mercado Pago">Mercado Pago</option>
+            <option value="PicPay">PicPay</option>
+            <option value="Santander">Santander</option>
+            <option value="Dinero">Dinero</option>
           </select>
         </label>
       </div>
@@ -401,16 +371,17 @@
       </div>
 
       <form class="form-grid" onsubmit="addRealExpense(event)">
-        <div><label class="f-lbl">Descripción</label><input type="text" id="real-desc" placeholder="Descripción del gasto" style="width:100%" required></div>
+        <div><label class="f-lbl">Descripción</label><input type="text" id="real-desc" placeholder="Ej: Açaí, snack..." style="width:100%" required></div>
         <div><label class="f-lbl">Valor (R$)</label><input type="number" step="0.01" id="real-val" placeholder="0.00" style="width:100%" required></div>
         <div><label class="f-lbl">Fecha</label><input type="date" id="real-date" style="width:100%"></div>
-        <div><label class="f-lbl">Banco / Medio</label>
+        <div><label class="f-lbl">Banco</label>
           <select id="real-bank" style="width:100%">
             <option value="Nubank">Nubank</option>
-            <option value="Nubank Crédito">Nubank Crédito</option>
-            <option value="Mercado Pago">Mercado Pago</option>
             <option value="Sicredi">Sicredi</option>
-            <option value="Efectivo">Efectivo</option>
+            <option value="Mercado Pago">Mercado Pago</option>
+            <option value="PicPay">PicPay</option>
+            <option value="Santander">Santander</option>
+            <option value="Dinero">Dinero</option>
           </select>
         </div>
         <button type="submit" class="btn btn-primary">+ Registrar</button>
@@ -418,30 +389,30 @@
 
       <div style="overflow-x:auto;">
         <table>
-          <thead><tr><th>Fecha</th><th>Descripción</th><th>Medio</th><th>Valor</th><th></th></tr></thead>
+          <thead><tr><th>Fecha</th><th>Descripción</th><th>Banco</th><th>Valor</th><th></th></tr></thead>
           <tbody id="real-table-body"></tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- 5. PAGOS & DEUDAS (PAPÁ) -->
-  <div id="tab-dad-debts" class="tab-content">
+  <!-- 5. CUENTAS COMPARTIDAS -->
+  <div id="tab-shared-debts" class="tab-content">
     <div class="panel">
       <div class="panel-hdr">
-        <h2>Pagos Compartidos & Deudas (Papá)</h2>
+        <h2>Cuentas Compartidas & Ajustes (Papá)</h2>
         <button class="btn" onclick="addSharedDebt()">+ Agregar Concepto</button>
       </div>
       <div style="overflow-x:auto;">
         <table>
-          <thead><tr><th>Estado</th><th>Concepto</th><th>Tipo</th><th>Valor (R$)</th><th></th></tr></thead>
+          <thead><tr><th>Estado</th><th>Concepto</th><th>Quién Paga</th><th>Valor (R$)</th><th></th></tr></thead>
           <tbody id="shared-debts-tbody"></tbody>
         </table>
       </div>
       <div class="kpi-grid" style="margin-top:16px;">
-        <div class="kpi k-red"><div class="lbl">Pendiente (Yo le pago)</div><div class="val" id="sd-total-user-pays" style="color:var(--red)">R$ 0,00</div></div>
-        <div class="kpi k-green"><div class="lbl">Pendiente (Él me debe)</div><div class="val" id="sd-total-dad-pays" style="color:var(--green)">R$ 0,00</div></div>
-        <div class="kpi k-cyan"><div class="lbl">Neto Pendiente a Transferir</div><div class="val" id="sd-net-transfer" style="color:var(--cyan)">R$ 0,00</div></div>
+        <div class="kpi k-red"><div class="lbl">Pendiente (Yo pago)</div><div class="val" id="sd-total-user-pays" style="color:var(--red)">R$ 0,00</div></div>
+        <div class="kpi k-green"><div class="lbl">Pendiente (Papá paga)</div><div class="val" id="sd-total-dad-pays" style="color:var(--green)">R$ 0,00</div></div>
+        <div class="kpi k-cyan"><div class="lbl">Balance Neto Pendiente</div><div class="val" id="sd-net-transfer" style="color:var(--cyan)">R$ 0,00</div></div>
       </div>
     </div>
   </div>
@@ -459,7 +430,7 @@
       </div>
 
       <form class="loan-form-grid" onsubmit="addPersonLoan(event)">
-        <div><label class="f-lbl">Persona / Concepto</label><input type="text" id="loan-person" placeholder="Nombre de la persona" style="width:100%" required></div>
+        <div><label class="f-lbl">Persona / Concepto</label><input type="text" id="loan-person" placeholder="Ej: Papá, amigo..." style="width:100%" required></div>
         <div><label class="f-lbl">Monto (R$)</label><input type="number" step="0.01" id="loan-amount" placeholder="0.00" style="width:100%" required></div>
         <div><label class="f-lbl">Cofrinho de Origen</label><select id="loan-piggy-select" style="width:100%"></select></div>
         <div><label class="f-lbl">Fecha</label><input type="date" id="loan-date" style="width:100%"></div>
@@ -488,15 +459,15 @@
   <div id="tab-piggies" class="tab-content">
     <div class="panel">
       <div class="panel-hdr">
-        <h2>Cofrinhos & Movimientos</h2>
+        <h2>Cofrinhos & Movimientos (Nubank / Sicredi / Reserva)</h2>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-green" onclick="transferSurplusToPiggy()">→ Transferir Sobrante Final</button>
-          <button class="btn" onclick="addPiggyBox()">+ Nueva Alcancía</button>
+          <button class="btn" onclick="addPiggyBox()">+ Nuevo Cofrinho</button>
         </div>
       </div>
       <div id="piggy-container" class="piggy-grid"></div>
       <div style="margin-top:16px; padding:14px; background:var(--bg); border:1px solid var(--border); border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-        <span style="color:var(--muted); font-size:0.82rem; text-transform:uppercase; font-weight:700;">Patrimonio Total Guardado</span>
+        <span style="color:var(--muted); font-size:0.82rem; text-transform:uppercase; font-weight:700;">Total Guardado</span>
         <span id="total-piggy-val" style="font-size:1.25rem; font-weight:700; color:var(--amber);">R$ 0,00</span>
       </div>
     </div>
@@ -509,7 +480,7 @@
         <h2>Notas & Recordatorios Financieros</h2>
       </div>
       <form style="display:grid; grid-template-columns: 1fr 140px auto; gap:8px; margin-bottom:14px;" onsubmit="addFinancialNote(event)">
-        <input type="text" id="note-text" placeholder="Escribe un recordatorio o nota financiera..." required>
+        <input type="text" id="note-text" placeholder="Escribe un recordatorio, idea o ajuste pendiente..." required>
         <select id="note-tag">
           <option value="Recordatorio">Recordatorio</option>
           <option value="Urgente">Urgente</option>
@@ -544,43 +515,26 @@
   </div>
 
   <script>
-    const STORE_KEY = 'control_financiero_v37';
+    const STORE_KEY = 'control_financiero_v39';
 
     const defaultMonths = [
       'Diciembre 2026', 'Enero 2027', 'Febrero 2027', 'Marzo 2027',
       'Abril 2027', 'Mayo 2027', 'Junio 2027', 'Julio 2027',
-      'Agosto 2027', 'Septiembre 2027', 'Octubre 2027', 'Noviembre 2027', 'Diciembre 2027'
+      'Agosto 2027', 'Septiembre 2027', 'Octubre 2027', 'Noviembre 2027'
     ];
 
     const defaultProgramming = [
       {
-        id: 'm-5-dic', title: '5 de Diciembre', carryOverFromPrev: false,
-        incomes: [{ desc: 'FGTS', val: 100 }, { desc: 'Ahorros', val: 800 }, { desc: '1ª Parcela 13° Salario', val: 1000 }],
-        expenses: [{ desc: 'Pasaje', val: 396 }, { desc: 'Floripa', val: 500 }, { desc: 'Tablet (2/10)', val: 225 }, { desc: 'Cursos', val: 85 }, { desc: 'Addi', val: 56 }, { desc: 'Curso (1/12)', val: 227 }],
-        debtsPayoff: 1302, tabletPayoff: 2025
+        id: 'm-1', title: 'Hito 1 · 13º Salario / FGTS', carryOverFromPrev: false,
+        incomes: [{ desc: '13º / FGTS estimado', val: 2564, received: false }],
+        expenses: [{ desc: 'Reserva / Aporte', val: 1000, paid: false }],
+        debtsPayoff: 0, tabletPayoff: 0
       },
       {
-        id: 'm-18-dic', title: '18 de Diciembre', carryOverFromPrev: true,
-        incomes: [{ desc: 'Ferias', val: 500 }, { desc: '2ª Parcela 13° Salario', val: 1000 }],
-        expenses: [], debtsPayoff: 1302, tabletPayoff: 2025
-      },
-      {
-        id: 'm-7-ene', title: '7 de Enero', carryOverFromPrev: true,
-        incomes: [{ desc: 'Ahorros', val: 300 }],
-        expenses: [{ desc: 'Tablet (3/10)', val: 225 }, { desc: 'Curso (2/12)', val: 227 }],
-        debtsPayoff: 1011, tabletPayoff: 1800
-      },
-      {
-        id: 'm-5-feb', title: '5 de Febrero', carryOverFromPrev: true,
-        incomes: [{ desc: 'Ahorros', val: 300 }],
-        expenses: [{ desc: 'Tablet (4/10)', val: 225 }],
-        debtsPayoff: 720, tabletPayoff: 1575
-      },
-      {
-        id: 'm-5-mar', title: '5 de Marzo', carryOverFromPrev: true,
-        incomes: [{ desc: 'Ahorros', val: 300 }],
-        expenses: [{ desc: 'Tablet (5/10)', val: 225 }],
-        debtsPayoff: 492, tabletPayoff: 1350
+        id: 'm-2', title: 'Hito 2 · Vacaciones / Cierre', carryOverFromPrev: true,
+        incomes: [{ desc: 'Adicional / Saldo', val: 1200, received: false }],
+        expenses: [{ desc: 'Viaje / Gastos', val: 600, paid: false }],
+        debtsPayoff: 0, tabletPayoff: 0
       }
     ];
 
@@ -588,43 +542,40 @@
       needs: [
         { id: 101, desc: 'Alquiler', val: 500, isInstallment: false },
         { id: 102, desc: 'Internet', val: 50, isInstallment: false },
-        { id: 103, desc: 'Comida (x12.5)', val: 262.5, isAuto: true, isInstallment: false },
-        { id: 104, desc: 'Claro (Suscripción)', val: 30, isInstallment: false },
-        { id: 105, desc: 'Netflix', val: 11, isInstallment: false },
-        { id: 106, desc: 'Meli+', val: 10, isInstallment: false },
-        { id: 107, desc: 'YT Premium', val: 27, isInstallment: false },
-        { id: 108, desc: 'Google One', val: 10, isInstallment: false }
+        { id: 103, desc: 'Comida', val: 275, isInstallment: false, isFoodWorkdays: true }
       ],
       wants: [
-        { id: 201, desc: 'Zapatos', val: 95.47, isInstallment: false },
-        { id: 202, desc: 'Corte de cabello', val: 80, isInstallment: false },
-        { id: 203, desc: 'Nando', val: 10, isInstallment: false },
-        { id: 204, desc: 'Mamá', val: 50, isInstallment: false },
-        { id: 205, desc: 'Brackets', val: 120, isInstallment: false },
-        { id: 206, desc: 'Pantalones', val: 51.45, isInstallment: false },
-        { id: 207, desc: 'Zapatos del salón', val: 53.18, isInstallment: false },
-        { id: 208, desc: 'Awela', val: 50, isInstallment: false },
-        { id: 209, desc: 'Tarjeta Sicredi', val: 55, isInstallment: false },
-        { id: 210, desc: 'Monitor', val: 68, isInstallment: true, instCurrent: 3, instTotal: 8, totalVal: 544 },
-        { id: 211, desc: 'Audífonos JBL', val: 64, isInstallment: true, instCurrent: 1, instTotal: 3, totalVal: 192 }
-      ],
-      savings: [
-        { id: 301, desc: 'PC (Reserva Sicredi)', val: 125, isInstallment: false },
-        { id: 302, desc: 'Fones Fio', val: 17.44, isInstallment: false }
+        { id: 201, desc: 'Gimnasio / Salud', val: 110, isInstallment: false },
+        { id: 202, desc: 'Salidas / Ocio', val: 140, isInstallment: false },
+        { id: 203, desc: 'Parcela personal', val: 120, isInstallment: true, instCurrent: 1, instTotal: 4, totalVal: 480 }
       ]
     };
 
-    let legacy = JSON.parse(localStorage.getItem('control_financiero_v36'))
-              || JSON.parse(localStorage.getItem('control_financiero_v35'))
-              || JSON.parse(localStorage.getItem('control_financiero_v34'))
-              || JSON.parse(localStorage.getItem('control_financiero_v33'))
-              || JSON.parse(localStorage.getItem('control_financiero_v32'));
+    function isFoodEntry(item) {
+      if (!item || item.isInstallment) return false;
+      if (item.isFoodWorkdays) return true;
+      const norm = String(item.desc || '').trim().toLowerCase();
+      return norm === 'comida' || norm.startsWith('comida (');
+    }
 
-    let state = JSON.parse(localStorage.getItem(STORE_KEY)) || legacy || {
-      salary: 2290,
-      workdays: 21,
-      salaryByMonth: { 0: 2290 },
-      workdaysByMonth: { 0: 21 },
+    function deduplicateFoodInNeeds(needsList) {
+      if (!Array.isArray(needsList)) return [{ id: 103, desc: 'Comida', val: 275, isInstallment: false, isFoodWorkdays: true }];
+      const foodMatches = needsList.filter(isFoodEntry);
+      const nonFood = needsList.filter(i => !isFoodEntry(i));
+      const primaryFood = foodMatches.find(i => i.isFoodWorkdays) || foodMatches[0] || {
+        id: 103, desc: 'Comida', val: 275, isInstallment: false, isFoodWorkdays: true
+      };
+      primaryFood.desc = 'Comida';
+      primaryFood.isFoodWorkdays = true;
+      primaryFood.isInstallment = false;
+      nonFood.push(primaryFood);
+      return nonFood;
+    }
+
+    let state = JSON.parse(localStorage.getItem(STORE_KEY)) || {
+      salary: 2564,
+      salaryByMonth: { 0: 2564 },
+      workdays: 22,
       months: defaultMonths,
       activeMonthIdx: 0,
       debtsMonthIdx: 0,
@@ -633,29 +584,39 @@
       data: initialData,
       programming: JSON.parse(JSON.stringify(defaultProgramming)),
       realExpenses: [],
-      sharedDebts: [
-        { id: 1, desc: 'Alquiler (Cuota Papá)', type: 'user_pays', val: 500, done: false },
-        { id: 2, desc: 'Internet (Cuota Papá)', type: 'user_pays', val: 50, done: false },
-        { id: 3, desc: 'Netflix (Cuota Papá)', type: 'user_pays', val: 11, done: false }
-      ],
+      sharedDebts: [],
       personLoans: [],
       piggies: [
-        { id: 1, name: 'Cofrinho FGTS', val: 1500, goal: 3000, movements: [] },
-        { id: 2, name: 'Reserva Sicredi', val: 850, goal: 2500, movements: [] }
+        { id: 1, name: 'Cofrinho Nubank', val: 0, goal: 2000, movements: [] },
+        { id: 2, name: 'Cofrinho Sicredi', val: 0, goal: 2000, movements: [] },
+        { id: 3, name: 'Reserva / Casamento', val: 0, goal: 5000, movements: [] }
       ],
       notes: [],
       closedHistory: []
     };
 
-    // Migración y saneamiento de estructura
+    if (!state.data || typeof state.data !== 'object') state.data = JSON.parse(JSON.stringify(initialData));
+    if (!Array.isArray(state.data.needs)) state.data.needs = [];
+    if (!Array.isArray(state.data.wants)) state.data.wants = [];
+
+    const initialWorkdays = Math.max(0, parseInt(state.workdays) || 22);
+    state.data.needs = deduplicateFoodInNeeds(state.data.needs);
+    const initialFoodVal = parseFloat((initialWorkdays * 12.5).toFixed(2));
+    const foodItemRef = state.data.needs.find(isFoodEntry);
+    if (foodItemRef) foodItemRef.val = initialFoodVal;
+
     if (!Array.isArray(state.programming)) state.programming = JSON.parse(JSON.stringify(defaultProgramming));
+    state.programming.forEach(m => {
+      (m.incomes || []).forEach(r => { if (typeof r.received !== 'boolean') r.received = false; });
+      (m.expenses || []).forEach(r => { if (typeof r.paid !== 'boolean') r.paid = false; });
+    });
     if (!Array.isArray(state.closedHistory)) state.closedHistory = [];
     if (!Array.isArray(state.personLoans)) state.personLoans = [];
     if (!Array.isArray(state.notes)) state.notes = [];
     if (!state.oneTimeByMonth || typeof state.oneTimeByMonth !== 'object') state.oneTimeByMonth = {};
     if (!state.paidByMonth || typeof state.paidByMonth !== 'object') state.paidByMonth = {};
-    if (!state.salaryByMonth || typeof state.salaryByMonth !== 'object') state.salaryByMonth = { [state.activeMonthIdx || 0]: state.salary || 2290 };
-    if (!state.workdaysByMonth || typeof state.workdaysByMonth !== 'object') state.workdaysByMonth = { [state.activeMonthIdx || 0]: state.workdays || 21 };
+    if (!state.salaryByMonth || typeof state.salaryByMonth !== 'object') state.salaryByMonth = { [state.activeMonthIdx || 0]: state.salary || 2564 };
+    state.workdays = initialWorkdays;
     if (typeof state.debtsMonthIdx !== 'number') state.debtsMonthIdx = state.activeMonthIdx || 0;
     (state.piggies || []).forEach(p => { if (!Array.isArray(p.movements)) p.movements = []; });
 
@@ -663,23 +624,47 @@
     let currentModalTarget = { cat: '', id: null };
     let lastDisponiblePrevisto = 0;
 
-    function persist() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+    function getFoodAmount() {
+      const days = Math.max(0, parseInt(state.workdays) || 0);
+      return parseFloat((days * 12.5).toFixed(2));
+    }
+
+    function syncFoodState() {
+      const val = getFoodAmount();
+      state.data.needs = deduplicateFoodInNeeds(state.data.needs);
+      const food = state.data.needs.find(isFoodEntry);
+      if (food) {
+        food.desc = 'Comida';
+        food.val = val;
+        food.isFoodWorkdays = true;
+      }
+      return val;
+    }
+
+    function persist() {
+      syncFoodState();
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    }
+
     function pushHistory() {
       historyStack.push(JSON.parse(JSON.stringify(state)));
       if (historyStack.length > 20) historyStack.shift();
     }
+
     function undoAction() {
       if (!historyStack.length) return alert('No hay acciones recientes para deshacer.');
       state = historyStack.pop();
       persist();
       renderAll();
     }
+
     function resetDefaultData() {
-      if (confirm('¿Restaurar valores iniciales?')) {
-        ['control_financiero_v37', 'control_financiero_v36', 'control_financiero_v35', 'control_financiero_v34', 'control_financiero_v33', 'control_financiero_v32'].forEach(k => localStorage.removeItem(k));
+      if (confirm('¿Reiniciar todos los datos a la configuración inicial?')) {
+        localStorage.removeItem(STORE_KEY);
         location.reload();
       }
     }
+
     function fmt(v) { return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v || 0); }
     function esc(s) {
       return String(s || '')
@@ -691,21 +676,18 @@
 
     function getMonthSalary(mIdx = state.activeMonthIdx) {
       if (state.salaryByMonth[mIdx] !== undefined) return parseFloat(state.salaryByMonth[mIdx]) || 0;
-      return parseFloat(state.salary) || 2290;
+      return parseFloat(state.salary) || 0;
     }
 
-    function getMonthWorkdays(mIdx = state.activeMonthIdx) {
-      if (state.workdaysByMonth[mIdx] !== undefined) return parseFloat(state.workdaysByMonth[mIdx]) || 0;
-      return parseFloat(state.workdays) || 21;
-    }
+    function updateWorkdays(rawDays) {
+      const days = Math.max(0, parseInt(rawDays) || 0);
+      state.workdays = days;
+      const foodVal = syncFoodState();
+      persist();
 
-    function syncAutoFoodForMonth(mIdx = state.activeMonthIdx) {
-      const wd = getMonthWorkdays(mIdx);
-      ['needs', 'wants', 'savings'].forEach(c => {
-        state.data[c].forEach(it => {
-          if (it.isAuto) it.val = parseFloat((wd * 12.5).toFixed(2));
-        });
-      });
+      const foodInput = document.getElementById('food-readonly-input');
+      if (foodInput) foodInput.value = foodVal;
+      calculate();
     }
 
     function switchTab(id, btn) {
@@ -721,7 +703,6 @@
       if (id === 'history') renderClosedHistory();
     }
 
-    // Meses
     function renderMonthSelectors() {
       const s1 = document.getElementById('active-month-select');
       const s2 = document.getElementById('debts-month-select');
@@ -739,7 +720,6 @@
       const idx = parseInt(val) || 0;
       state.activeMonthIdx = idx;
       state.debtsMonthIdx = idx;
-      syncAutoFoodForMonth(idx);
       persist();
       renderAll();
     }
@@ -751,7 +731,7 @@
     }
 
     function addMonthOption() {
-      const name = prompt('Nombre del mes (ej. Enero 2028):');
+      const name = prompt('Nombre del mes (ej. Diciembre 2027):');
       if (name && name.trim()) {
         pushHistory();
         state.months.push(name.trim());
@@ -760,14 +740,13 @@
       }
     }
 
-    // Cerrar Mes + Guardar en Historial
     function closeCurrentMonth() {
       const monthName = state.months[state.activeMonthIdx] || 'Mes Actual';
       const currentSalary = getMonthSalary(state.activeMonthIdx);
       const totalReal = state.realExpenses.reduce((a, b) => a + (parseFloat(b.val) || 0), 0);
       const sobranteFinal = lastDisponiblePrevisto - totalReal;
 
-      if (!confirm(`¿Cerrar "${monthName}"?\n\n• Sobrante Final: ${fmt(sobranteFinal)}\n• Se guardará una foto en Historial.\n• Se limpiarán los Gastos Reales para iniciar el siguiente mes.`)) return;
+      if (!confirm(`¿Cerrar "${monthName}"?\n\n• Sobrante Final: ${fmt(sobranteFinal)}\n• Se guardará un resumen en Historial.\n• Se limpiarán los Gastos Reales para el siguiente mes.`)) return;
 
       pushHistory();
       state.closedHistory.unshift({
@@ -782,7 +761,7 @@
       });
 
       if (sobranteFinal > 0 && state.piggies.length > 0) {
-        if (confirm(`¿Deseas sumar automáticamente el sobrante (${fmt(sobranteFinal)}) a "${state.piggies[0].name}"?`)) {
+        if (confirm(`¿Deseas sumar el sobrante (${fmt(sobranteFinal)}) a "${state.piggies[0].name}"?`)) {
           const p0 = state.piggies[0];
           p0.val = parseFloat(((parseFloat(p0.val) || 0) + sobranteFinal).toFixed(2));
           p0.movements.unshift({
@@ -801,7 +780,6 @@
       }
       state.activeMonthIdx += 1;
       state.debtsMonthIdx = state.activeMonthIdx;
-      syncAutoFoodForMonth(state.activeMonthIdx);
       persist();
       renderAll();
       alert(`¡${monthName} cerrado y guardado en Historial!`);
@@ -811,7 +789,7 @@
       const box = document.getElementById('history-container');
       if (!box) return;
       if (!state.closedHistory.length) {
-        box.innerHTML = `<p style="color:var(--muted); font-size:0.86rem;">Aún no has cerrado ningún mes. Usa el botón <b>🔒 Cerrar Mes</b> en Presupuesto cuando completes tus pagos.</p>`;
+        box.innerHTML = `<p style="color:var(--muted); font-size:0.86rem;">Aún no has cerrado ningún mes. Usa <b>🔒 Cerrar Mes</b> en Presupuesto cuando termines el período.</p>`;
         return;
       }
       box.innerHTML = state.closedHistory.map(h => `
@@ -830,7 +808,6 @@
       `).join('');
     }
 
-    // Presupuesto y Gastos de una sola vez
     function isItemPaidInMonth(id, mIdx) { return !!(state.paidByMonth[mIdx] && state.paidByMonth[mIdx][id]); }
     function togglePaid(id) {
       pushHistory();
@@ -914,11 +891,12 @@
     }
 
     function renderBudgetLists() {
-      syncAutoFoodForMonth(state.activeMonthIdx);
       document.getElementById('salary-input').value = getMonthSalary(state.activeMonthIdx);
-      document.getElementById('workdays-input').value = getMonthWorkdays(state.activeMonthIdx);
+      const wdInput = document.getElementById('workdays-input');
+      if (wdInput) wdInput.value = state.workdays;
+      const foodVal = syncFoodState();
 
-      ['needs', 'wants', 'savings'].forEach(cat => {
+      ['needs', 'wants'].forEach(cat => {
         const fBox = document.getElementById(`list-${cat}-fixed`);
         const iBox = document.getElementById(`list-${cat}-inst`);
         fBox.innerHTML = '';
@@ -928,14 +906,18 @@
           const st = getItemStatusForMonth(item, state.activeMonthIdx);
           if (!st.active) return;
           const paid = isItemPaidInMonth(item.id, state.activeMonthIdx);
+          const isFood = isFoodEntry(item);
+          const valToShow = isFood ? foodVal : item.val;
 
           if (!item.isInstallment) {
             fBox.innerHTML += `
               <div class="item-row fixed ${paid ? 'paid' : ''}">
-                <div class="item-desc"><input type="text" value="${esc(item.desc)}" oninput="updateItemField('${cat}', ${item.id}, 'desc', this.value)"></div>
-                <input type="number" step="0.01" ${item.isAuto ? 'readonly' : ''} value="${item.val}" oninput="updateItemField('${cat}', ${item.id}, 'val', this.value)">
+                <div class="item-desc">
+                  <input type="text" value="${esc(isFood ? 'Comida' : item.desc)}" ${isFood ? 'readonly' : `oninput="updateItemField('${cat}', ${item.id}, 'desc', this.value)"`}>
+                </div>
+                <input type="number" step="0.01" id="${isFood ? 'food-readonly-input' : ''}" value="${valToShow}" ${isFood ? 'readonly title="Calculado automáticamente: Días hábiles × 12,5"' : `oninput="updateItemField('${cat}', ${item.id}, 'val', this.value)"`}>
                 <button class="icon-btn ${paid ? 'on-green' : ''}" onclick="togglePaid(${item.id})">✓</button>
-                <button class="icon-btn del" onclick="removeItem('${cat}', ${item.id})">✕</button>
+                <button class="icon-btn del" ${isFood ? 'disabled style="opacity:0.35;cursor:not-allowed;"' : `onclick="removeItem('${cat}', ${item.id})"`}>✕</button>
               </div>`;
           } else {
             iBox.innerHTML += `
@@ -971,7 +953,7 @@
 
     function updateItemField(cat, id, field, rawVal) {
       const it = state.data[cat].find(i => i.id === id);
-      if (!it) return;
+      if (!it || isFoodEntry(it)) return;
       it[field] = field === 'val' ? (parseFloat(rawVal) || 0) : rawVal;
       persist();
       calculate();
@@ -982,27 +964,6 @@
       state.salaryByMonth[state.activeMonthIdx] = val;
       if (state.activeMonthIdx === 0) state.salary = val;
       persist();
-      calculate();
-    }
-
-    function updateWorkdays(daysVal) {
-      const d = parseFloat(daysVal) || 0;
-      state.workdaysByMonth[state.activeMonthIdx] = d;
-      if (state.activeMonthIdx === 0) state.workdays = d;
-      syncAutoFoodForMonth(state.activeMonthIdx);
-      persist();
-      // Actualizar solo el input automático sin destruir el foco del campo días hábiles
-      ['needs', 'wants', 'savings'].forEach(cat => {
-        state.data[cat].forEach(it => {
-          if (it.isAuto) {
-            const box = document.getElementById(`list-${cat}-fixed`);
-            if (box) {
-              const autoInput = box.querySelector('input[readonly]');
-              if (autoInput) autoInput.value = it.val;
-            }
-          }
-        });
-      });
       calculate();
     }
 
@@ -1017,7 +978,10 @@
       calculate();
       if (isInst) openModal(cat, id);
     }
+
     function removeItem(cat, id) {
+      const target = state.data[cat].find(i => i.id === id);
+      if (target && isFoodEntry(target)) return;
       pushHistory();
       state.data[cat] = state.data[cat].filter(i => i.id !== id);
       persist();
@@ -1034,7 +998,9 @@
       document.getElementById('m-val').value = it.totalVal || '';
       document.getElementById('inst-modal').classList.add('open');
     }
+
     function closeModal() { document.getElementById('inst-modal').classList.remove('open'); }
+
     function saveModal() {
       const { cat, id } = currentModalTarget;
       const it = state.data[cat].find(i => i.id === id);
@@ -1052,49 +1018,43 @@
       closeModal();
     }
 
-    function renderAlerts503020(salary, needsTot, wantsTot, savingsTot) {
-      const box = document.getElementById('alerts-503020');
+    function renderBudgetAlerts(salary, needsTot, wantsTot) {
+      const box = document.getElementById('budget-alerts-strip');
       if (!box) return;
-      const s = salary > 0 ? salary : 1;
+      const needsLimit = salary * 0.50;
+      const wantsLimit = salary * 0.30;
       const items = [
-        { label: 'Necesidades (Meta ≤ 50%)', pct: (needsTot / s) * 100, target: 50, invert: false },
-        { label: 'Gustos (Meta ≤ 30%)', pct: (wantsTot / s) * 100, target: 30, invert: false },
-        { label: 'Ahorro Asignado (Meta ≥ 20%)', pct: (savingsTot / s) * 100, target: 20, invert: true }
+        { label: 'Necesidades (50%)', cur: needsTot, lim: needsLimit, color: 'var(--cyan)' },
+        { label: 'Gustos (30%)', cur: wantsTot, lim: wantsLimit, color: 'var(--purple)' }
       ];
       box.innerHTML = items.map(x => {
-        let color = 'var(--green)';
-        let status = 'OK';
-        if (!x.invert) {
-          if (x.pct > x.target) { color = 'var(--red)'; status = 'Excedido'; }
-          else if (x.pct > x.target * 0.9) { color = 'var(--amber)'; status = 'Al límite'; }
-        } else {
-          if (x.pct < x.target * 0.5) { color = 'var(--amber)'; status = 'Bajo meta'; }
-        }
-        const width = Math.min(100, Math.max(4, (x.pct / x.target) * 100));
+        const pct = x.lim > 0 ? Math.min(100, (x.cur / x.lim) * 100) : 0;
+        const over = x.cur > x.lim;
+        const fill = over ? 'var(--red)' : x.color;
         return `
           <div class="alert-pill">
             <div class="alert-pill-top">
               <span>${x.label}</span>
-              <span style="color:${color}">${x.pct.toFixed(1)}% · ${status}</span>
+              <span style="color:${over ? 'var(--red)' : 'var(--muted)'}">${fmt(x.cur)} / ${fmt(x.lim)}</span>
             </div>
-            <div class="progress-track"><div class="progress-fill" style="width:${width}%; background:${color};"></div></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%; background:${fill};"></div></div>
           </div>`;
       }).join('');
     }
 
     function calculate() {
       const salary = getMonthSalary(state.activeMonthIdx);
-      const savingsBase = salary * 0.20;
       const excludePaid = document.getElementById('exclude-paid-toggle').checked;
+      const foodVal = syncFoodState();
 
-      let totals = { needs: { fixed: 0, inst: 0, total: 0 }, wants: { fixed: 0, inst: 0, oneTime: 0, total: 0 }, savings: { fixed: 0, inst: 0, total: 0 } };
+      let totals = { needs: { fixed: 0, inst: 0, total: 0 }, wants: { fixed: 0, inst: 0, oneTime: 0, total: 0 } };
       let paidSum = 0, pendingSum = 0;
 
-      ['needs', 'wants', 'savings'].forEach(cat => {
+      ['needs', 'wants'].forEach(cat => {
         state.data[cat].forEach(it => {
           const st = getItemStatusForMonth(it, state.activeMonthIdx);
           if (!st.active) return;
-          const v = parseFloat(it.val) || 0;
+          const v = isFoodEntry(it) ? foodVal : (parseFloat(it.val) || 0);
           if (it.isInstallment) totals[cat].inst += v; else totals[cat].fixed += v;
           totals[cat].total += v;
           if (isItemPaidInMonth(it.id, state.activeMonthIdx)) paidSum += v; else pendingSum += v;
@@ -1118,32 +1078,25 @@
       if (otSub) otSub.innerText = fmt(totals.wants.oneTime);
       document.getElementById('total-wants').innerText = fmt(totals.wants.total);
 
-      document.getElementById('sub-savings-fixed').innerText = fmt(totals.savings.fixed);
-      document.getElementById('sub-savings-inst').innerText = fmt(totals.savings.inst);
-      const freeSavings = savingsBase - totals.savings.total;
-      document.getElementById('total-savings').innerText = fmt(freeSavings);
-      document.getElementById('savings-base-header').innerText = `Base 20%: ${fmt(savingsBase)}`;
-
-      const disponible = salary - (totals.needs.total + totals.wants.total + savingsBase);
+      const savings = salary * 0.20;
+      const disponible = salary - (totals.needs.total + totals.wants.total + savings);
       lastDisponiblePrevisto = disponible;
 
       document.getElementById('sum-salary').innerText = fmt(salary);
       document.getElementById('sum-needs').innerText = fmt(totals.needs.total);
-      document.getElementById('sum-needs-meta').innerText = `Meta: ${fmt(salary * 0.5)}`;
+      document.getElementById('sum-needs-limit').innerText = `Meta: ${fmt(salary * 0.50)}`;
       document.getElementById('sum-wants').innerText = fmt(totals.wants.total);
-      document.getElementById('sum-wants-meta').innerText = `Meta: ${fmt(salary * 0.3)}`;
-      document.getElementById('sum-savings').innerText = fmt(savingsBase);
-      document.getElementById('sum-savings-free').innerText = `Libre: ${fmt(freeSavings)}`;
+      document.getElementById('sum-wants-limit').innerText = `Meta: ${fmt(salary * 0.30)}`;
+      document.getElementById('sum-savings').innerText = fmt(savings);
       document.getElementById('sum-pending-pay').innerText = fmt(excludePaid ? pendingSum : (pendingSum + paidSum));
       document.getElementById('sum-already-paid').innerText = `Pagado: ${fmt(paidSum)}`;
       document.getElementById('main-disponible').innerText = fmt(disponible);
 
-      renderAlerts503020(salary, totals.needs.total, totals.wants.total, savingsBase);
+      renderBudgetAlerts(salary, totals.needs.total, totals.wants.total);
       calculateRealSummary(disponible);
       renderDebtsOverview();
     }
 
-    // Radar de Liquidez & Deudas
     function renderDebtsOverview() {
       const tbody = document.getElementById('debts-overview-tbody');
       if (!tbody) return;
@@ -1152,8 +1105,8 @@
       const targetIdx = state.debtsMonthIdx || 0;
       let sumOrig = 0, sumAmort = 0, sumLiq = 0, sumMon = 0, maxFreeIdx = targetIdx;
 
-      state.data.wants.forEach(item => {
-        if (!item.isInstallment) return;
+      const installmentItems = [...state.data.needs, ...state.data.wants].filter(item => item.isInstallment);
+      installmentItems.forEach(item => {
         const baseCur = parseInt(item.instCurrent) || 1;
         const totInst = parseInt(item.instTotal) || 1;
         const endIdx = Math.max(0, totInst - baseCur);
@@ -1167,6 +1120,7 @@
         sumLiq += info.remainingToLiquidate;
         sumMon += info.monthlyVal;
 
+        const catName = state.data.needs.some(n => n.id === item.id) ? 'needs' : 'wants';
         tbody.innerHTML += `
           <tr>
             <td><b>${esc(item.desc)}</b> ${info.paidThisMonth ? '<span style="color:var(--green);font-size:0.75rem;">✓</span>' : ''}</td>
@@ -1176,17 +1130,17 @@
             <td style="color:var(--muted)">${fmt(info.originalTotal)}</td>
             <td style="color:var(--green)">${fmt(info.amortized)}</td>
             <td style="color:var(--cyan); font-weight:700;">${fmt(info.remainingToLiquidate)}</td>
-            <td><button class="icon-btn on-blue" onclick="openModal('wants', ${item.id})">≡</button></td>
+            <td><button class="icon-btn on-blue" onclick="openModal('${catName}', ${item.id})">≡</button></td>
           </tr>`;
       });
 
       const freeDateLabel = sumLiq === 0
-        ? '¡Ya estás libre de cuotas!'
+        ? 'Libre de cuotas'
         : (state.months[Math.min(state.months.length - 1, maxFreeIdx)] || 'Próximos meses');
       const radar = document.getElementById('liquidity-radar-banner');
       if (radar) {
         radar.innerHTML = `
-          <span>📡 <b>Radar de Liquidez:</b> Fecha libre de cuotas parceladas en Gustos → <b style="color:var(--green)">${esc(freeDateLabel)}</b></span>
+          <span>📡 <b>Radar de Liquidez:</b> Fin de ciclo de cuotas → <b style="color:var(--green)">${esc(freeDateLabel)}</b></span>
           <span>Carga mensual actual: <b style="color:var(--cyan)">${fmt(sumMon)}/mes</b></span>
         `;
       }
@@ -1197,14 +1151,9 @@
       document.getElementById('do-monthly-sum').innerText = fmt(sumMon);
     }
 
-    // Programación Extra
-    function renderProgramming() {
-      const box = document.getElementById('programming-container');
-      if (!box) return;
-      box.innerHTML = '';
+    function computeProgrammingTotals() {
       let prevBlack = 0;
-
-      state.programming.forEach((m, idx) => {
+      return state.programming.map((m, idx) => {
         const ownInc = (m.incomes || []).reduce((a, b) => a + (parseFloat(b.val) || 0), 0);
         const carry = (idx > 0 && m.carryOverFromPrev) ? prevBlack : 0;
         const avail = ownInc + carry;
@@ -1218,58 +1167,144 @@
         const bPurple = avail - (exp + dPay + tPay);
         prevBlack = bBlack;
 
-        const incHtml = (m.incomes || []).map((r, rIdx) => `
-          <div style="display:grid; grid-template-columns:1fr 90px 28px; gap:5px; margin-bottom:5px;">
-            <input type="text" value="${esc(r.desc)}" oninput="updateProgRow(${idx},'incomes',${rIdx},'desc',this.value)">
-            <input type="number" step="0.01" value="${r.val}" style="text-align:right" oninput="updateProgRow(${idx},'incomes',${rIdx},'val',this.value)">
-            <button class="icon-btn del" onclick="removeProgRow(${idx},'incomes',${rIdx})">✕</button>
-          </div>`).join('');
+        return { ownInc, carry, avail, exp, dPay, tPay, bBlack, bBlue, bGreen, bPurple };
+      });
+    }
 
-        const expHtml = (m.expenses || []).map((r, rIdx) => `
-          <div style="display:grid; grid-template-columns:1fr 90px 28px; gap:5px; margin-bottom:5px;">
-            <input type="text" value="${esc(r.desc)}" oninput="updateProgRow(${idx},'expenses',${rIdx},'desc',this.value)">
-            <input type="number" step="0.01" value="${r.val}" style="text-align:right" oninput="updateProgRow(${idx},'expenses',${rIdx},'val',this.value)">
-            <button class="icon-btn del" onclick="removeProgRow(${idx},'expenses',${rIdx})">✕</button>
-          </div>`).join('');
+    function refreshProgrammingSummariesOnly() {
+      const calcList = computeProgrammingTotals();
+      calcList.forEach((c, idx) => {
+        const setTxt = (id, txt, color) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.innerText = txt;
+          if (color) el.style.color = color;
+        };
+
+        setTxt(`prog-carry-val-${idx}`, fmt(c.carry));
+        setTxt(`prog-avail-${idx}`, fmt(c.avail));
+        setTxt(`prog-inc-sum-${idx}`, fmt(c.ownInc));
+        setTxt(`prog-exp-sum-${idx}`, fmt(c.exp));
+
+        setTxt(`prog-sc-g0-${idx}`, `Gasta: ${fmt(c.exp)}`);
+        setTxt(`prog-sc-b0-${idx}`, `Balance: ${fmt(c.bBlack)}`, c.bBlack >= 0 ? 'var(--green)' : 'var(--red)');
+
+        setTxt(`prog-sc-g1-${idx}`, `Gasta: ${fmt(c.exp + c.dPay)}`);
+        setTxt(`prog-sc-b1-${idx}`, `Balance: ${fmt(c.bBlue)}`, c.bBlue >= 0 ? 'var(--green)' : 'var(--red)');
+
+        setTxt(`prog-sc-g2-${idx}`, `Gasta: ${fmt(c.exp + c.tPay)}`);
+        setTxt(`prog-sc-b2-${idx}`, `Balance: ${fmt(c.bGreen)}`, c.bGreen >= 0 ? 'var(--green)' : 'var(--red)');
+
+        setTxt(`prog-sc-g3-${idx}`, `Gasta: ${fmt(c.exp + c.dPay + c.tPay)}`);
+        setTxt(`prog-sc-b3-${idx}`, `Balance: ${fmt(c.bPurple)}`, c.bPurple >= 0 ? 'var(--green)' : 'var(--red)');
+      });
+    }
+
+    function renderProgramming() {
+      const box = document.getElementById('programming-container');
+      if (!box) return;
+      box.innerHTML = '';
+      const calcList = computeProgrammingTotals();
+
+      state.programming.forEach((m, idx) => {
+        const c = calcList[idx];
+
+        const incHtml = (m.incomes || []).map((r, rIdx) => {
+          const isRec = !!r.received;
+          return `
+            <div class="prog-row-item ${isRec ? 'paid' : ''}">
+              <input type="text" value="${esc(r.desc)}" oninput="updateProgRow(${idx},'incomes',${rIdx},'desc',this.value)">
+              <input type="number" step="0.01" value="${r.val}" style="text-align:right" oninput="updateProgRow(${idx},'incomes',${rIdx},'val',this.value)">
+              <button class="icon-btn ${isRec ? 'on-green' : ''}" title="Marcar como ya recibido" onclick="toggleProgIncomeReceived(${idx},${rIdx})">✓</button>
+              <button class="icon-btn del" title="Eliminar ingreso" onclick="removeProgRow(${idx},'incomes',${rIdx})">✕</button>
+            </div>`;
+        }).join('');
+
+        const expHtml = (m.expenses || []).map((r, rIdx) => {
+          const isPaid = !!r.paid;
+          return `
+            <div class="prog-row-item ${isPaid ? 'paid' : ''}">
+              <input type="text" value="${esc(r.desc)}" oninput="updateProgRow(${idx},'expenses',${rIdx},'desc',this.value)">
+              <input type="number" step="0.01" value="${r.val}" style="text-align:right" oninput="updateProgRow(${idx},'expenses',${rIdx},'val',this.value)">
+              <button class="icon-btn ${isPaid ? 'on-green' : ''}" title="Marcar como pagado" onclick="toggleProgExpensePaid(${idx},${rIdx})">✓</button>
+              <button class="icon-btn del" title="Eliminar gasto" onclick="removeProgRow(${idx},'expenses',${rIdx})">✕</button>
+            </div>`;
+        }).join('');
 
         box.innerHTML += `
           <div class="milestone">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
               <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                 <input type="text" value="${esc(m.title)}" style="font-weight:700; color:var(--cyan);" oninput="updateProgMeta(${idx},'title',this.value)">
-                ${idx > 0 ? `<label style="font-size:0.78rem; color:var(--muted);"><input type="checkbox" ${m.carryOverFromPrev ? 'checked' : ''} onchange="toggleProgCarry(${idx},this.checked)"> Arrastrar sobrante (${fmt(carry)})</label>` : ''}
+                ${idx > 0 ? `<label style="font-size:0.78rem; color:var(--muted);"><input type="checkbox" ${m.carryOverFromPrev ? 'checked' : ''} onchange="toggleProgCarry(${idx},this.checked)"> Arrastrar sobrante (<span id="prog-carry-val-${idx}">${fmt(c.carry)}</span>)</label>` : ''}
               </div>
               <div style="display:flex; align-items:center; gap:10px;">
-                <span style="font-size:0.84rem;">Disponible: <b style="color:var(--green)">${fmt(avail)}</b></span>
+                <span style="font-size:0.84rem;">Disponible: <b id="prog-avail-${idx}" style="color:var(--green)">${fmt(c.avail)}</b></span>
                 <button class="icon-btn del" onclick="removeProgrammingMilestone(${idx})">🗑</button>
               </div>
             </div>
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:12px; margin-bottom:10px;">
-              <div class="sub-box"><div class="sub-hdr"><span>A recibir</span><span>${fmt(ownInc)}</span></div>${incHtml}<button class="btn-dashed" onclick="addProgRow(${idx},'incomes')">+ Ingreso</button></div>
-              <div class="sub-box"><div class="sub-hdr"><span>A gastar</span><span>${fmt(exp)}</span></div>${expHtml}<button class="btn-dashed" onclick="addProgRow(${idx},'expenses')">+ Gasto</button></div>
+              <div class="sub-box"><div class="sub-hdr"><span>A recibir</span><span id="prog-inc-sum-${idx}">${fmt(c.ownInc)}</span></div>${incHtml}<button class="btn-dashed" onclick="addProgRow(${idx},'incomes')">+ Ingreso</button></div>
+              <div class="sub-box"><div class="sub-hdr"><span>A gastar</span><span id="prog-exp-sum-${idx}">${fmt(c.exp)}</span></div>${expHtml}<button class="btn-dashed" onclick="addProgRow(${idx},'expenses')">+ Gasto</button></div>
             </div>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:10px; margin-bottom:10px;">
-              <div><label class="f-lbl">Deudas Parceladas (Azul)</label><input type="number" step="0.01" value="${dPay}" style="width:100%; text-align:right" oninput="updateProgMeta(${idx},'debtsPayoff',this.value)"></div>
-              <div><label class="f-lbl">Saldo Tablet (Verde)</label><input type="number" step="0.01" value="${tPay}" style="width:100%; text-align:right" oninput="updateProgMeta(${idx},'tabletPayoff',this.value)"></div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:10px;">
+              <div><label class="f-lbl">Liquidación / Extra A</label><input type="number" step="0.01" value="${c.dPay}" style="width:100%; text-align:right" oninput="updateProgMeta(${idx},'debtsPayoff',this.value)"></div>
+              <div><label class="f-lbl">Extra B</label><input type="number" step="0.01" value="${c.tPay}" style="width:100%; text-align:right" oninput="updateProgMeta(${idx},'tabletPayoff',this.value)"></div>
             </div>
             <div class="sc-grid">
-              <div class="sc-box black"><div style="font-size:0.72rem;color:var(--muted)">NEGRO · Solo hito</div><div style="font-size:0.78rem;">Gasta: ${fmt(exp)}</div><div style="font-weight:700;color:${bBlack>=0?'var(--green)':'var(--red)'}">Balance: ${fmt(bBlack)}</div></div>
-              <div class="sc-box blue"><div style="font-size:0.72rem;color:var(--cyan)">AZUL · + Deudas</div><div style="font-size:0.78rem;">Gasta: ${fmt(exp+dPay)}</div><div style="font-weight:700;color:${bBlue>=0?'var(--green)':'var(--red)'}">Balance: ${fmt(bBlue)}</div></div>
-              <div class="sc-box green"><div style="font-size:0.72rem;color:var(--green)">VERDE · + Tablet</div><div style="font-size:0.78rem;">Gasta: ${fmt(exp+tPay)}</div><div style="font-weight:700;color:${bGreen>=0?'var(--green)':'var(--red)'}">Balance: ${fmt(bGreen)}</div></div>
-              <div class="sc-box purple"><div style="font-size:0.72rem;color:var(--purple)">MORADO · Todo</div><div style="font-size:0.78rem;">Gasta: ${fmt(exp+dPay+tPay)}</div><div style="font-weight:700;color:${bPurple>=0?'var(--green)':'var(--red)'}">Balance: ${fmt(bPurple)}</div></div>
+              <div class="sc-box black"><div id="prog-sc-g0-${idx}" style="font-size:0.8rem;">Gasta: ${fmt(c.exp)}</div><div id="prog-sc-b0-${idx}" style="font-weight:700; margin-top:2px; color:${c.bBlack>=0?'var(--green)':'var(--red)'}">Balance: ${fmt(c.bBlack)}</div></div>
+              <div class="sc-box blue"><div id="prog-sc-g1-${idx}" style="font-size:0.8rem;">Gasta: ${fmt(c.exp+c.dPay)}</div><div id="prog-sc-b1-${idx}" style="font-weight:700; margin-top:2px; color:${c.bBlue>=0?'var(--green)':'var(--red)'}">Balance: ${fmt(c.bBlue)}</div></div>
+              <div class="sc-box green"><div id="prog-sc-g2-${idx}" style="font-size:0.8rem;">Gasta: ${fmt(c.exp+c.tPay)}</div><div id="prog-sc-b2-${idx}" style="font-weight:700; margin-top:2px; color:${c.bGreen>=0?'var(--green)':'var(--red)'}">Balance: ${fmt(c.bGreen)}</div></div>
+              <div class="sc-box purple"><div id="prog-sc-g3-${idx}" style="font-size:0.8rem;">Gasta: ${fmt(c.exp+c.dPay+c.tPay)}</div><div id="prog-sc-b3-${idx}" style="font-weight:700; margin-top:2px; color:${c.bPurple>=0?'var(--green)':'var(--red)'}">Balance: ${fmt(c.bPurple)}</div></div>
             </div>
           </div>`;
       });
     }
+
+    function toggleProgIncomeReceived(mIdx, rIdx) {
+      const row = state.programming[mIdx]?.incomes?.[rIdx];
+      if (!row) return;
+      pushHistory();
+      row.received = !row.received;
+      persist();
+      renderProgramming();
+    }
+
+    function toggleProgExpensePaid(mIdx, rIdx) {
+      const row = state.programming[mIdx]?.expenses?.[rIdx];
+      if (!row) return;
+      pushHistory();
+      row.paid = !row.paid;
+      persist();
+      renderProgramming();
+    }
+
     function addProgrammingMilestone() { pushHistory(); state.programming.push({ id: 'm-' + Date.now(), title: 'Nuevo Hito', carryOverFromPrev: true, incomes: [], expenses: [], debtsPayoff: 0, tabletPayoff: 0 }); persist(); renderProgramming(); }
     function removeProgrammingMilestone(i) { pushHistory(); state.programming.splice(i, 1); persist(); renderProgramming(); }
-    function updateProgMeta(i, f, v) { state.programming[i][f] = f === 'title' ? v : (parseFloat(v) || 0); persist(); renderProgramming(); }
+    function updateProgMeta(i, f, v) {
+      if (f === 'title') {
+        state.programming[i][f] = v;
+        persist();
+      } else {
+        state.programming[i][f] = parseFloat(v) || 0;
+        persist();
+        refreshProgrammingSummariesOnly();
+      }
+    }
     function toggleProgCarry(i, c) { pushHistory(); state.programming[i].carryOverFromPrev = c; persist(); renderProgramming(); }
-    function addProgRow(i, k) { pushHistory(); state.programming[i][k].push({ desc: 'Nuevo ítem', val: 0 }); persist(); renderProgramming(); }
+    function addProgRow(i, k) { pushHistory(); state.programming[i][k].push(k === 'expenses' ? { desc: 'Nuevo gasto', val: 0, paid: false } : { desc: 'Nuevo ítem', val: 0, received: false }); persist(); renderProgramming(); }
     function removeProgRow(i, k, r) { pushHistory(); state.programming[i][k].splice(r, 1); persist(); renderProgramming(); }
-    function updateProgRow(i, k, r, f, v) { state.programming[i][k][r][f] = f === 'val' ? (parseFloat(v) || 0) : v; persist(); renderProgramming(); }
+    function updateProgRow(i, k, r, f, v) {
+      if (f === 'val') {
+        state.programming[i][k][r][f] = parseFloat(v) || 0;
+        persist();
+        refreshProgrammingSummariesOnly();
+      } else {
+        state.programming[i][k][r][f] = v;
+        persist();
+      }
+    }
 
-    // Gastos Reales
     function addRealExpense(e) {
       e.preventDefault();
       pushHistory();
@@ -1285,7 +1320,9 @@
       renderRealExpenses();
       calculate();
     }
+
     function removeRealExpense(idx) { pushHistory(); state.realExpenses.splice(idx, 1); persist(); renderRealExpenses(); calculate(); }
+
     function renderRealExpenses() {
       const tbody = document.getElementById('real-table-body');
       const filter = document.getElementById('real-bank-filter')?.value || 'ALL';
@@ -1318,7 +1355,6 @@
       document.getElementById('rs-sobrante-final').innerText = fmt(sobrante);
     }
 
-    // Pagos & Papá
     function addSharedDebt() { pushHistory(); state.sharedDebts.push({ id: Date.now(), desc: 'Nuevo concepto', type: 'user_pays', val: 0, done: false }); persist(); renderSharedDebts(); }
     function removeSharedDebt(id) { pushHistory(); state.sharedDebts = state.sharedDebts.filter(d => d.id !== id); persist(); renderSharedDebts(); }
     function toggleSharedDebtDone(id) {
@@ -1363,8 +1399,8 @@
             <td><input type="text" value="${esc(d.desc)}" style="width:100%; ${d.done ? 'text-decoration:line-through;color:var(--green);' : ''}" oninput="updateSharedDebtField(${d.id},'desc',this.value)"></td>
             <td>
               <select onchange="updateSharedDebtField(${d.id},'type',this.value)">
-                <option value="user_pays" ${d.type === 'user_pays' ? 'selected' : ''}>Yo le pago</option>
-                <option value="dad_pays" ${d.type === 'dad_pays' ? 'selected' : ''}>Él me debe</option>
+                <option value="user_pays" ${d.type === 'user_pays' ? 'selected' : ''}>Yo pago</option>
+                <option value="dad_pays" ${d.type === 'dad_pays' ? 'selected' : ''}>Papá paga</option>
               </select>
             </td>
             <td><input type="number" step="0.01" value="${d.val}" style="width:100px; text-align:right" oninput="updateSharedDebtField(${d.id},'val',this.value)"></td>
@@ -1374,7 +1410,6 @@
       updateSharedDebtsTotals();
     }
 
-    // Préstamos a Personas (descuenta del Cofrinho y devuelve al marcar pagado)
     function renderLoanPiggyOptions() {
       const sel = document.getElementById('loan-piggy-select');
       if (!sel) return;
@@ -1467,7 +1502,7 @@
     function removePersonLoan(loanId) {
       const loan = state.personLoans.find(l => l.id === loanId);
       if (!loan) return;
-      if (!confirm('¿Eliminar este registro de préstamo? (Si aún estaba pendiente, el dinero volverá al Cofrinho de origen)')) return;
+      if (!confirm('¿Eliminar este registro de préstamo? (Si aún estaba pendiente, el monto volverá al Cofrinho de origen)')) return;
 
       pushHistory();
       if (!loan.returned) {
@@ -1526,14 +1561,14 @@
       document.getElementById('loans-returned-total').innerText = fmt(returnedTot);
     }
 
-    // Cofrinhos & Movimientos (sin perder foco al escribir)
     function addPiggyBox() {
       pushHistory();
-      state.piggies.push({ id: Date.now(), name: 'Nueva Alcancía', val: 0, goal: 1000, movements: [] });
+      state.piggies.push({ id: Date.now(), name: 'Nuevo Cofrinho', val: 0, goal: 1000, movements: [] });
       persist();
       renderPiggies();
       renderLoanPiggyOptions();
     }
+
     function removePiggyBox(id) {
       pushHistory();
       state.piggies = state.piggies.filter(p => p.id !== id);
@@ -1541,13 +1576,13 @@
       renderPiggies();
       renderLoanPiggyOptions();
     }
+
     function updatePiggyFieldLive(id, f, v) {
       const p = state.piggies.find(x => x.id === id);
       if (!p) return;
       p[f] = (f === 'val' || f === 'goal') ? (parseFloat(v) || 0) : v;
       persist();
 
-      // Actualización ligera sin destruir el DOM ni perder el foco del teclado
       const val = parseFloat(p.val) || 0;
       const goal = Math.max(1, parseFloat(p.goal) || 1000);
       const pct = Math.min(100, (val / goal) * 100);
@@ -1585,6 +1620,7 @@
       renderPiggies();
       renderLoanPiggyOptions();
     }
+
     function removePiggyMovement(piggyId, movId) {
       const p = state.piggies.find(x => x.id === piggyId);
       if (!p || !Array.isArray(p.movements)) return;
@@ -1600,11 +1636,12 @@
       renderPiggies();
       renderLoanPiggyOptions();
     }
+
     function transferSurplusToPiggy() {
       const totReal = state.realExpenses.reduce((a, b) => a + (parseFloat(b.val) || 0), 0);
       const sobrante = lastDisponiblePrevisto - totReal;
       if (sobrante <= 0) return alert('No tienes sobrante final positivo este mes para transferir.');
-      if (!state.piggies.length) return alert('Crea primero una alcancía.');
+      if (!state.piggies.length) return alert('Crea primero un Cofrinho.');
       pushHistory();
       const p0 = state.piggies[0];
       p0.val = parseFloat(((parseFloat(p0.val) || 0) + sobrante).toFixed(2));
@@ -1621,6 +1658,7 @@
       renderLoanPiggyOptions();
       alert(`Se sumaron ${fmt(sobrante)} a "${p0.name}".`);
     }
+
     function renderPiggies() {
       const box = document.getElementById('piggy-container');
       if (!box) return;
@@ -1649,7 +1687,7 @@
               <button class="icon-btn del" onclick="removePiggyBox(${p.id})">✕</button>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <div><label class="f-lbl">Saldo Actual (R$)</label><input type="number" step="0.01" value="${val}" style="width:100%; text-align:right" oninput="updatePiggyFieldLive(${p.id},'val',this.value)"></div>
+              <div><label class="f-lbl">Saldo Actual</label><input type="number" step="0.01" value="${val}" style="width:100%; text-align:right" oninput="updatePiggyFieldLive(${p.id},'val',this.value)"></div>
               <div><label class="f-lbl">Meta (R$)</label><input type="number" step="0.01" value="${p.goal || 1000}" style="width:100%; text-align:right" oninput="updatePiggyFieldLive(${p.id},'goal',this.value)"></div>
             </div>
             <div>
@@ -1662,7 +1700,7 @@
                 <option value="out">- Salida</option>
               </select>
               <input type="text" id="mov-desc-${p.id}" placeholder="Motivo">
-              <input type="number" step="0.01" id="mov-val-${p.id}" placeholder="R$" style="text-align:right">
+              <input type="number" step="0.01" id="mov-val-${p.id}" placeholder="0.00" style="text-align:right">
               <button class="btn btn-amber mov-submit" onclick="addPiggyMovement(${p.id})">+ Registrar Movimiento</button>
             </div>
             <div class="mov-list">${movHtml}</div>
@@ -1671,7 +1709,6 @@
       document.getElementById('total-piggy-val').innerText = fmt(total);
     }
 
-    // Notas & Recordatorios Financieros
     function addFinancialNote(e) {
       e.preventDefault();
       const text = document.getElementById('note-text').value.trim();
@@ -1709,7 +1746,7 @@
       const box = document.getElementById('notes-container');
       if (!box) return;
       if (!state.notes.length) {
-        box.innerHTML = `<p style="color:var(--muted); font-size:0.85rem;">No hay notas o recordatorios guardados.</p>`;
+        box.innerHTML = `<p style="color:var(--muted); font-size:0.85rem;">No hay notas o recordatorios guardados todavía.</p>`;
         return;
       }
       box.innerHTML = state.notes.map(n => `
@@ -1729,14 +1766,13 @@
       `).join('');
     }
 
-    // Exportar / Importar Respaldo JSON
     function exportBackupJSON() {
       const jsonStr = JSON.stringify(state, null, 2);
       const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `finanzas_minimal_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `finanzas_v39_${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1763,24 +1799,21 @@
           })) : state.piggies;
 
           const baseSalary = typeof imp.salary === 'number' ? imp.salary : (parseFloat(imp.salary) || state.salary);
-          const baseWorkdays = typeof imp.workdays === 'number' ? imp.workdays : (parseFloat(imp.workdays) || state.workdays);
 
           state = {
             ...state,
             ...imp,
             salary: baseSalary,
-            workdays: baseWorkdays,
+            workdays: typeof imp.workdays === 'number' ? imp.workdays : (parseInt(imp.workdays) || state.workdays),
             salaryByMonth: (imp.salaryByMonth && typeof imp.salaryByMonth === 'object') ? imp.salaryByMonth : { [imp.activeMonthIdx || 0]: baseSalary },
-            workdaysByMonth: (imp.workdaysByMonth && typeof imp.workdaysByMonth === 'object') ? imp.workdaysByMonth : { [imp.activeMonthIdx || 0]: baseWorkdays },
             months: Array.isArray(imp.months) && imp.months.length ? imp.months : state.months,
             activeMonthIdx: typeof imp.activeMonthIdx === 'number' ? imp.activeMonthIdx : 0,
             debtsMonthIdx: typeof imp.debtsMonthIdx === 'number' ? imp.debtsMonthIdx : 0,
             paidByMonth: (imp.paidByMonth && typeof imp.paidByMonth === 'object') ? imp.paidByMonth : state.paidByMonth,
             oneTimeByMonth: (imp.oneTimeByMonth && typeof imp.oneTimeByMonth === 'object') ? imp.oneTimeByMonth : state.oneTimeByMonth,
             data: {
-              needs: Array.isArray(imp.data?.needs) ? imp.data.needs : state.data.needs,
-              wants: Array.isArray(imp.data?.wants) ? imp.data.wants : state.data.wants,
-              savings: Array.isArray(imp.data?.savings) ? imp.data.savings : state.data.savings
+              needs: Array.isArray(imp.data?.needs) ? deduplicateFoodInNeeds(imp.data.needs) : state.data.needs,
+              wants: Array.isArray(imp.data?.wants) ? imp.data.wants : state.data.wants
             },
             programming: Array.isArray(imp.programming) ? imp.programming : state.programming,
             realExpenses: Array.isArray(imp.realExpenses) ? imp.realExpenses : state.realExpenses,
@@ -1790,6 +1823,7 @@
             notes: Array.isArray(imp.notes) ? imp.notes : state.notes,
             closedHistory: Array.isArray(imp.closedHistory) ? imp.closedHistory : state.closedHistory
           };
+          syncFoodState();
           persist();
           renderAll();
           alert('Respaldo cargado correctamente.');
@@ -1804,6 +1838,7 @@
     }
 
     function renderAll() {
+      syncFoodState();
       renderMonthSelectors();
       renderBudgetLists();
       renderProgramming();
