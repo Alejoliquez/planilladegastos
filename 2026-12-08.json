@@ -1,0 +1,710 @@
+{
+  "salary": 2288.44,
+  "salaryByMonth": {
+    "0": 2288.44,
+    "1": 2290,
+    "2": 2290,
+    "3": 2290,
+    "4": 2290,
+    "5": 2290
+  },
+  "workdays": 18,
+  "months": [
+    "Diciembre 2026",
+    "Enero 2027",
+    "Febrero 2027",
+    "Marzo 2027",
+    "Abril 2027",
+    "Mayo 2027",
+    "Junio 2027",
+    "Julio 2027",
+    "Agosto 2027",
+    "Septiembre 2027",
+    "Octubre 2027",
+    "Noviembre 2027",
+    "Diciembre 2027"
+  ],
+  "activeMonthIdx": 1,
+  "debtsMonthIdx": 1,
+  "paidByMonth": {
+    "0": {
+      "101": true,
+      "102": true,
+      "103": true,
+      "104": true,
+      "105": true,
+      "106": true,
+      "107": true,
+      "108": true,
+      "202": true,
+      "203": true,
+      "204": true,
+      "205": true,
+      "1796222292670": true,
+      "1796222261642": true,
+      "1796222222546": true,
+      "1796222142190": true,
+      "1796222204170": true,
+      "1796222349689": true,
+      "1796222502589": true,
+      "1796222559291": true,
+      "1796222330196": true,
+      "1796222315386": true,
+      "1796520250512": true,
+      "1796520260366": true,
+      "1796658259163": true
+    }
+  },
+  "oneTimeByMonth": {
+    "0": [
+      {
+        "id": 1796256197376,
+        "desc": "Puntas de S Pen",
+        "val": 33,
+        "paid": true
+      },
+      {
+        "id": 1796399469581,
+        "desc": "Panes",
+        "val": 21.12,
+        "paid": true
+      }
+    ],
+    "1": [],
+    "2": [],
+    "3": [],
+    "5": [],
+    "7": [],
+    "9": [],
+    "12": []
+  },
+  "data": {
+    "needs": [
+      {
+        "id": 102,
+        "desc": "Internet",
+        "val": 50,
+        "isInstallment": false
+      },
+      {
+        "id": 104,
+        "desc": "Claro (Suscripción)",
+        "val": 30,
+        "isInstallment": false
+      },
+      {
+        "id": 105,
+        "desc": "Netflix",
+        "val": 11,
+        "isInstallment": false
+      },
+      {
+        "id": 106,
+        "desc": "Meli+",
+        "val": 10,
+        "isInstallment": false
+      },
+      {
+        "id": 107,
+        "desc": "YT Premium",
+        "val": 27,
+        "isInstallment": false
+      },
+      {
+        "id": 108,
+        "desc": "Google One",
+        "val": 10,
+        "isInstallment": false
+      },
+      {
+        "id": 1796520250512,
+        "desc": "Agua",
+        "val": 231,
+        "isInstallment": false
+      },
+      {
+        "id": 1796520260366,
+        "desc": "Luz",
+        "val": 260,
+        "isInstallment": false
+      },
+      {
+        "id": 1796658259163,
+        "desc": "Donativos Obra Mundial ",
+        "val": 20,
+        "isInstallment": false
+      },
+      {
+        "id": 103,
+        "desc": "Comida",
+        "val": 112.5,
+        "isAuto": true,
+        "isInstallment": false,
+        "isFoodWorkdays": true
+      }
+    ],
+    "wants": [
+      {
+        "id": 202,
+        "desc": "Corte de cabello",
+        "val": 80,
+        "isInstallment": false
+      },
+      {
+        "id": 203,
+        "desc": "Nando",
+        "val": 10,
+        "isInstallment": false
+      },
+      {
+        "id": 204,
+        "desc": "Mamá",
+        "val": 50,
+        "isInstallment": false
+      },
+      {
+        "id": 205,
+        "desc": "Brackets",
+        "val": 120,
+        "isInstallment": false
+      },
+      {
+        "id": 1796222142190,
+        "desc": "Monitor",
+        "val": 68,
+        "isInstallment": true,
+        "instCurrent": 4,
+        "instTotal": 10,
+        "totalVal": 680
+      },
+      {
+        "id": 1796222204170,
+        "desc": "Audífonos JBL",
+        "val": 64,
+        "isInstallment": true,
+        "instCurrent": 3,
+        "instTotal": 4,
+        "totalVal": 0
+      },
+      {
+        "id": 1796222222546,
+        "desc": "Pantalones",
+        "val": 51.45,
+        "isInstallment": true,
+        "instCurrent": 3,
+        "instTotal": 5,
+        "totalVal": 0
+      },
+      {
+        "id": 1796222261642,
+        "desc": "Zapatos del Salón",
+        "val": 53.18,
+        "isInstallment": true,
+        "instCurrent": 3,
+        "instTotal": 5,
+        "totalVal": 0
+      },
+      {
+        "id": 1796222292670,
+        "desc": "Awela",
+        "val": 50,
+        "isInstallment": true,
+        "instCurrent": 3,
+        "instTotal": 3,
+        "totalVal": 0
+      },
+      {
+        "id": 1796222315386,
+        "desc": "Pastillas Mamá",
+        "val": 47.61,
+        "isInstallment": true,
+        "instCurrent": 2,
+        "instTotal": 2,
+        "totalVal": 0
+      },
+      {
+        "id": 1796222330196,
+        "desc": "Forro y Vidrio",
+        "val": 25,
+        "isInstallment": true,
+        "instCurrent": 1,
+        "instTotal": 5,
+        "totalVal": 0
+      },
+      {
+        "id": 1796222349689,
+        "desc": "Perfume",
+        "val": 55,
+        "isInstallment": true,
+        "instCurrent": 2,
+        "instTotal": 8,
+        "totalVal": 0
+      }
+    ],
+    "savings": [
+      {
+        "id": 1796780454291,
+        "desc": "Parcela desde ahorro",
+        "val": 125,
+        "isInstallment": true,
+        "instCurrent": 6,
+        "instTotal": 10,
+        "totalVal": 125
+      }
+    ]
+  },
+  "programming": [
+    {
+      "id": "m-5-dic",
+      "title": "5 de Diciembre",
+      "carryOverFromPrev": false,
+      "incomes": [
+        {
+          "desc": "FGTS",
+          "val": 200,
+          "received": false
+        },
+        {
+          "desc": "Ahorros",
+          "val": 800,
+          "received": false
+        },
+        {
+          "desc": "1ª Parcela 13° Salario",
+          "val": 1146,
+          "received": true
+        }
+      ],
+      "expenses": [
+        {
+          "desc": "Pasaje",
+          "val": 396,
+          "paid": true
+        },
+        {
+          "desc": "Floripa",
+          "val": 500,
+          "paid": false
+        },
+        {
+          "desc": "Tablet (2/10)",
+          "val": 225,
+          "paid": true
+        },
+        {
+          "desc": "Cursos",
+          "val": 85,
+          "paid": true
+        },
+        {
+          "desc": "Addi",
+          "val": 56,
+          "paid": true
+        },
+        {
+          "desc": "Curso (1/12)",
+          "val": 227,
+          "paid": true
+        },
+        {
+          "desc": "Mouse y Teclado",
+          "val": 412,
+          "paid": true
+        }
+      ],
+      "debtsPayoff": 1111.26,
+      "tabletPayoff": 2025,
+      "expanded": false
+    },
+    {
+      "id": "m-18-dic",
+      "title": "18 de Diciembre",
+      "carryOverFromPrev": true,
+      "incomes": [
+        {
+          "desc": "Ferias",
+          "val": 500,
+          "received": false
+        },
+        {
+          "desc": "2ª Parcela 13° Salario",
+          "val": 948.72,
+          "received": false
+        }
+      ],
+      "expenses": [
+        {
+          "desc": "Devolución Udemy",
+          "val": -60,
+          "paid": true
+        }
+      ],
+      "debtsPayoff": 1111.26,
+      "tabletPayoff": 2025,
+      "expanded": false
+    },
+    {
+      "id": "m-7-ene",
+      "title": "7 de Enero",
+      "carryOverFromPrev": true,
+      "incomes": [
+        {
+          "desc": "Ahorros",
+          "val": 300,
+          "received": false
+        }
+      ],
+      "expenses": [
+        {
+          "desc": "Tablet (3/10)",
+          "val": 225,
+          "paid": false
+        },
+        {
+          "desc": "Curso (2/12)",
+          "val": 227,
+          "paid": false
+        },
+        {
+          "desc": "Ropa de Addismar",
+          "val": 200,
+          "paid": false
+        }
+      ],
+      "debtsPayoff": 1011,
+      "tabletPayoff": 1800,
+      "expanded": false
+    },
+    {
+      "id": "m-5-feb",
+      "title": "5 de Febrero",
+      "carryOverFromPrev": true,
+      "incomes": [
+        {
+          "desc": "Ahorros",
+          "val": 300,
+          "received": false
+        }
+      ],
+      "expenses": [
+        {
+          "desc": "Tablet (4/10)",
+          "val": 225,
+          "paid": false
+        }
+      ],
+      "debtsPayoff": 796,
+      "tabletPayoff": 1575,
+      "expanded": false
+    },
+    {
+      "id": "m-5-mar",
+      "title": "5 de Marzo",
+      "carryOverFromPrev": true,
+      "incomes": [
+        {
+          "desc": "Ahorros",
+          "val": 300,
+          "received": false
+        }
+      ],
+      "expenses": [
+        {
+          "desc": "Tablet (5/10)",
+          "val": 225,
+          "paid": false
+        }
+      ],
+      "debtsPayoff": 542,
+      "tabletPayoff": 1350,
+      "expanded": false
+    },
+    {
+      "id": "m-1796521301439",
+      "title": "5 de Abril",
+      "carryOverFromPrev": true,
+      "incomes": [
+        {
+          "desc": "Ahorros",
+          "val": 300,
+          "received": false
+        }
+      ],
+      "expenses": [
+        {
+          "desc": "Tablet 6/10",
+          "val": 0,
+          "paid": false
+        }
+      ],
+      "debtsPayoff": 394,
+      "tabletPayoff": 1125,
+      "expanded": false
+    }
+  ],
+  "realExpenses": [
+    {
+      "desc": "Cerveza",
+      "val": 9.98,
+      "date": "2026-12-06",
+      "bank": "Nubank"
+    },
+    {
+      "desc": "Ayuda Tía Lori",
+      "val": 25,
+      "date": "2026-12-06",
+      "bank": "Nubank"
+    },
+    {
+      "desc": "Oreo y CupNoodles",
+      "val": 10.28,
+      "date": "2026-12-07",
+      "bank": "Nubank"
+    },
+    {
+      "desc": "Pastillas Addi ",
+      "val": 25,
+      "date": "2026-12-07",
+      "bank": "Nubank"
+    },
+    {
+      "desc": "Energético ",
+      "val": 10.9,
+      "date": "2026-12-08",
+      "bank": "Nubank"
+    }
+  ],
+  "sharedDebts": [
+    {
+      "id": 2,
+      "desc": "Internet",
+      "type": "dad_pays",
+      "val": 50
+    },
+    {
+      "id": 3,
+      "desc": "Netflix",
+      "type": "dad_pays",
+      "val": 11
+    },
+    {
+      "id": 1796256315674,
+      "desc": "Préstamo NuBank",
+      "type": "dad_pays",
+      "val": 141,
+      "done": false
+    },
+    {
+      "id": 1796256331162,
+      "desc": "Monitor",
+      "type": "user_pays",
+      "val": 68,
+      "done": false
+    },
+    {
+      "id": 1796256335722,
+      "desc": "Audífonos JBL",
+      "type": "user_pays",
+      "val": 64,
+      "done": false
+    },
+    {
+      "id": 1796256353818,
+      "desc": "Perfume",
+      "type": "user_pays",
+      "val": 55,
+      "done": false
+    },
+    {
+      "id": 1796256479402,
+      "desc": "Deuda Papá",
+      "type": "dad_pays",
+      "val": 50,
+      "done": false
+    }
+  ],
+  "personLoans": [
+    {
+      "id": 1796586772301,
+      "person": "Johanna",
+      "amount": 200,
+      "piggyId": 1,
+      "piggyName": "Ahorros",
+      "date": "2026-12-06",
+      "returned": false
+    },
+    {
+      "id": 1796491129356,
+      "person": "Edito",
+      "amount": 500,
+      "piggyId": 1,
+      "piggyName": "Ahorros",
+      "date": "2026-11-30",
+      "returned": false
+    }
+  ],
+  "piggies": [
+    {
+      "id": 1,
+      "name": "Ahorros",
+      "val": 274.13,
+      "movements": [
+        {
+          "id": 1796586808476,
+          "type": "out",
+          "desc": "Mouse y Teclado",
+          "val": 412,
+          "date": "06/12/2026"
+        },
+        {
+          "id": 1796586772302,
+          "type": "out",
+          "desc": "Préstamo a Johanna",
+          "val": 200,
+          "date": "2026-12-06"
+        },
+        {
+          "id": 1796491129357,
+          "type": "out",
+          "desc": "Préstamo a Edito",
+          "val": 500,
+          "date": "2026-11-30"
+        },
+        {
+          "id": 1796491082284,
+          "type": "out",
+          "desc": "Tablet (2/10)",
+          "val": 225,
+          "date": "05/12/2026"
+        },
+        {
+          "id": 1796491033692,
+          "type": "out",
+          "desc": "Pasaje Floripa",
+          "val": 396.26,
+          "date": "05/12/2026"
+        }
+      ],
+      "goal": 2000
+    }
+  ],
+  "notes": [
+    {
+      "id": 1796585915005,
+      "text": "Mi papá ya me pagó 250. Aún me debe 82.",
+      "tag": "Recordatorio",
+      "date": "06/12/2026",
+      "done": false
+    },
+    {
+      "id": 1796557933714,
+      "text": "Mi papá nos tiene que pasar 98+65+169=332",
+      "tag": "Recordatorio",
+      "date": "06/12/2026",
+      "done": false
+    },
+    {
+      "id": 1796490901868,
+      "text": "Este mes pagamos el Dentista con Sicredi Crédito e inmediatamente lo abonamos.",
+      "tag": "Recordatorio",
+      "date": "05/12/2026",
+      "done": false
+    }
+  ],
+  "closedHistory": [],
+  "workdaysByMonth": {
+    "0": 18,
+    "1": 9,
+    "2": 18,
+    "3": 18,
+    "4": 18,
+    "5": 18
+  },
+  "moneyReminders": [
+    {
+      "id": 1,
+      "desc": "Préstamo a Papá",
+      "val": 250,
+      "note": "Devolver el próximo mes"
+    }
+  ],
+  "simulations": [
+    {
+      "id": 1,
+      "name": "Plan 1: Cuidado Personal",
+      "items": [
+        {
+          "desc": "Shampoo / Crema",
+          "val": 45
+        }
+      ]
+    }
+  ],
+  "customPlanners": [
+    {
+      "id": 1,
+      "name": "🎯 Meta Diciembre",
+      "items": [
+        {
+          "type": "add",
+          "desc": "13º Salario",
+          "val": 2290
+        },
+        {
+          "type": "sub",
+          "desc": "Viaje / Compras",
+          "val": 900
+        }
+      ]
+    }
+  ],
+  "trips": [
+    {
+      "id": 1,
+      "name": "Viaje a Floripa (Dic)",
+      "budget": 896.09,
+      "expenses": [
+        {
+          "desc": "Pasaje bus",
+          "val": 396.04
+        },
+        {
+          "desc": "Estadía / Comida",
+          "val": 500
+        }
+      ]
+    }
+  ],
+  "oneTimeNeedsByMonth": {
+    "0": [],
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": []
+  },
+  "oneTimeWantsByMonth": {
+    "0": [
+      {
+        "id": 1796256197376,
+        "desc": "Puntas de S Pen",
+        "val": 33,
+        "paid": true
+      },
+      {
+        "id": 1796399469581,
+        "desc": "Panes",
+        "val": 21.12,
+        "paid": true
+      }
+    ],
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "7": [],
+    "9": [],
+    "12": []
+  }
+}
